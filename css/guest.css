@@ -71,6 +71,18 @@ html[data-bs-theme="light"] .progress {
     color: #f3a6bf;
 }
 
+.contact-link {
+    display: block;
+    padding: 0.5rem 0;
+    color: #8f2f55;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-link:hover {
+    text-decoration: underline;
+}
+
 .day-card {
     margin: 1.25rem 0;
     padding: 1.5rem 1.25rem;
