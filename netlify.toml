@@ -1,0 +1,7 @@
+# Netlify must build dist/ first: index.html loads ./dist/guest.js, which is not stored in git.
+[build]
+  command = "npm run build:public"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "22"
