@@ -417,16 +417,6 @@ svg {
     box-shadow: 0 0.75rem 1.75rem rgba(176, 58, 104, 0.25);
 }
 
-#button-music {
-    position: fixed;
-    right: 1rem;
-    bottom: calc(4.75rem + env(safe-area-inset-bottom));
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    z-index: 1030;
-}
-
 .nav-link i {
     transition: transform 300ms ease;
 }
