@@ -28,7 +28,7 @@ export const offline = (() => {
         const el = alert.firstElementChild.firstElementChild;
         el.classList.remove('bg-success');
         el.classList.add('bg-danger');
-        el.firstElementChild.innerHTML = '<i class="fa-solid fa-ban me-2"></i>Koneksi tidak tersedia';
+        el.firstElementChild.innerHTML = '<i class="fa-solid fa-ban me-2"></i>No internet connection';
     };
 
     /**

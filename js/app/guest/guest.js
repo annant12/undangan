@@ -22,11 +22,6 @@ export const guest = (() => {
     let information = null;
 
     /**
-     * @type {ReturnType<typeof storage>|null}
-     */
-    let config = null;
-
-    /**
      * @returns {void}
      */
     const countDownDate = () => {
@@ -162,12 +157,7 @@ export const guest = (() => {
         document.body.scrollIntoView({ behavior: 'instant' });
         document.getElementById('root').classList.remove('opacity-0');
 
-        if (theme.isAutoMode()) {
-            document.getElementById('button-theme').classList.remove('d-none');
-        }
-
         slide();
-        theme.spyTop();
 
         confetti.basicAnimation();
         util.timeOut(confetti.openAnimation, 1500);
@@ -246,20 +236,24 @@ export const guest = (() => {
      * @returns {void}
      */
     const buildGoogleCalendar = () => {
-        /**
-         * @param {string} d 
-         * @returns {string}
-         */
-        const formatDate = (d) => (new Date(d.replace(' ', 'T') + ':00Z')).toISOString().replace(/[-:]/g, '').split('.').shift();
-
         const url = new URL('https://calendar.google.com/calendar/render');
         const data = new URLSearchParams({
             action: 'TEMPLATE',
-            text: 'The Wedding of Wahyu and Riski',
-            dates: `${formatDate('2023-03-15 10:00')}/${formatDate('2023-03-15 11:00')}`,
-            details: 'Tanpa mengurangi rasa hormat, kami mengundang Anda untuk berkenan menghadiri acara pernikahan kami. Terima kasih atas perhatian dan doa restu Anda, yang menjadi kebahagiaan serta kehormatan besar bagi kami.',
-            location: 'RT 10 RW 02, Desa Pajerukan, Kec. Kalibagor, Kab. Banyumas, Jawa Tengah 53191.',
-            ctz: config.get('tz'),
+            text: 'Wedding of Anjali & Raghav',
+            // all-day event, the end date is exclusive.
+            dates: '20270219/20270221',
+            details: [
+                'Friday, 19 February 2027',
+                '11:00 AM Haldi',
+                '1:00 PM Lunch',
+                '4:00 PM Mehendi',
+                '7:00 PM Sangeet',
+                '9:00 PM Dinner',
+                '',
+                'Saturday, 20 February 2027',
+                'The Wedding',
+            ].join('\n'),
+            ctz: 'Asia/Kolkata',
         });
 
         url.search = data.toString();
@@ -322,7 +316,6 @@ export const guest = (() => {
         comment.init();
         progress.init();
 
-        config = storage('config');
         information = storage('information');
 
         const vid = video.init();

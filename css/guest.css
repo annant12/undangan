@@ -13,6 +13,7 @@ html {
 
 .font-esthetic {
     font-family: 'Sacramento', cursive !important;
+    color: #b03a68;
 }
 
 .font-arabic {
@@ -27,9 +28,104 @@ html {
     object-fit: cover;
 }
 
-html[data-bs-theme="dark"] .btn-transparent {
-    background-color: rgba(var(--bs-dark-rgb), 0.5) !important;
-    backdrop-filter: blur(0.5rem);
+/* Light pink palette */
+html[data-bs-theme="light"] {
+    --bs-light: #ffe9f0;
+    --bs-light-rgb: 255, 233, 240;
+    --bs-white-rgb: 255, 250, 252;
+    --bs-dark: #8f2f55;
+    --bs-dark-rgb: 143, 47, 85;
+    --bs-black-rgb: 92, 42, 61;
+    --bs-secondary-rgb: 145, 84, 108;
+    --bs-gray-100: #fff6f9;
+    --bs-body-color: #5c2a3d;
+    --bs-body-bg: #fffafc;
+    --bs-border-color: #f6c9d8;
+    color-scheme: light;
+}
+
+html[data-bs-theme="light"] .progress {
+    --bs-progress-bg: #ffe0ea;
+    --bs-progress-bar-bg: #e27a9f;
+}
+
+.btn-light {
+    --bs-btn-color: #8f2f55;
+    --bs-btn-bg: #ffd6e3;
+    --bs-btn-border-color: #ffd6e3;
+    --bs-btn-hover-color: #8f2f55;
+    --bs-btn-hover-bg: #ffc4d6;
+    --bs-btn-hover-border-color: #ffc4d6;
+    --bs-btn-active-color: #8f2f55;
+    --bs-btn-active-bg: #ffc4d6;
+}
+
+.eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #91546c;
+}
+
+.heart-float {
+    color: #f3a6bf;
+}
+
+.day-card {
+    margin: 1.25rem 0;
+    padding: 1.5rem 1.25rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 1.5rem;
+    background-color: #fff0f5;
+}
+
+.day-title {
+    font-size: 2.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.event-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+
+.event {
+    display: flex;
+    gap: 1rem;
+}
+
+.event+.event {
+    margin-top: 1.25rem;
+}
+
+.event-icon {
+    display: flex;
+    flex: none;
+    justify-content: center;
+    align-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: #b03a68;
+    background-color: #ffd6e3;
+}
+
+.event-time {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #91546c;
+}
+
+.event-name {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.event-text {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
 }
 
 html[data-bs-theme="light"] .btn-transparent {
@@ -46,29 +142,16 @@ html[data-bs-theme="light"] .btn-transparent {
 }
 
 html[data-bs-theme="light"] .color-theme-svg {
-    color: rgb(255, 255, 255);
+    color: rgb(var(--bs-white-rgb));
     background-color: var(--bs-light);
-}
-
-html[data-bs-theme="dark"] .color-theme-svg {
-    color: rgb(0, 0, 0);
-    background-color: var(--bs-dark);
 }
 
 html[data-bs-theme="light"] .bg-light-dark {
     background-color: rgb(var(--bs-light-rgb));
 }
 
-html[data-bs-theme="dark"] .bg-light-dark {
-    background-color: rgb(var(--bs-dark-rgb));
-}
-
 html[data-bs-theme="light"] .bg-white-black {
     background-color: rgb(var(--bs-white-rgb));
-}
-
-html[data-bs-theme="dark"] .bg-white-black {
-    background-color: rgb(var(--bs-black-rgb));
 }
 
 .bg-cover-home {
