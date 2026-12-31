@@ -1,6 +1,7 @@
 import { video } from './video.js';
 import { image } from './image.js';
 import { audio } from './audio.js';
+import { effects } from './effects.js';
 import { progress } from './progress.js';
 import { util } from '../../common/util.js';
 import { bs } from '../../libs/bootstrap.js';
@@ -156,14 +157,21 @@ export const guest = (() => {
         button.disabled = true;
         document.body.scrollIntoView({ behavior: 'instant' });
         document.getElementById('root').classList.remove('opacity-0');
+        document.body.classList.add('is-open');
 
         slide();
 
-        confetti.basicAnimation();
-        util.timeOut(confetti.openAnimation, 1500);
+        if (!effects.isReduced()) {
+            confetti.basicAnimation();
+            util.timeOut(() => confetti.openAnimation(5), 1500);
+        }
 
         document.dispatchEvent(new Event('undangan.open'));
-        util.changeOpacity(document.getElementById('welcome'), false).then((el) => el.remove());
+
+        // the welcome page opens like a curtain, see guest.css.
+        const welcome = document.getElementById('welcome');
+        welcome.classList.add('welcome-open');
+        util.timeOut(() => welcome.remove(), effects.isReduced() ? 0 : 1500);
     };
 
     /**
@@ -291,6 +299,7 @@ export const guest = (() => {
         modalImageClick();
         normalizeArabicFont();
         buildGoogleCalendar();
+        effects.init();
 
         if (information.has('presence')) {
             document.getElementById('form-presence').value = information.get('presence') ? '1' : '2';

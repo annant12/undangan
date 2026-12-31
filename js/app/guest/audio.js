@@ -1,6 +1,4 @@
 import { progress } from './progress.js';
-import { util } from '../../common/util.js';
-import { cache } from '../../connection/cache.js';
 
 export const audio = (() => {
 
@@ -9,9 +7,9 @@ export const audio = (() => {
 
     /**
      * @param {boolean} [playOnOpen=true]
-     * @returns {Promise<void>}
+     * @returns {void}
      */
-    const load = async (playOnOpen = true) => {
+    const load = (playOnOpen = true) => {
 
         const url = document.body.getAttribute('data-audio');
         if (!url) {
@@ -19,23 +17,12 @@ export const audio = (() => {
             return;
         }
 
-        /**
-         * @type {HTMLAudioElement|null}
-         */
-        let audioEl = null;
-
-        try {
-            audioEl = new Audio(await cache('audio').withForceCache().get(url, progress.getAbort()));
-            audioEl.loop = true;
-            audioEl.muted = false;
-            audioEl.autoplay = false;
-            audioEl.controls = false;
-
-            progress.complete('audio');
-        } catch {
-            progress.invalid('audio');
-            return;
-        }
+        // stream the song, so a slow or missing file never holds up the page.
+        const audioEl = new Audio();
+        audioEl.loop = true;
+        audioEl.preload = 'auto';
+        audioEl.src = url;
+        progress.complete('audio');
 
         let isPlay = false;
         const music = document.getElementById('button-music');
@@ -44,7 +31,7 @@ export const audio = (() => {
          * @returns {Promise<void>}
          */
         const play = async () => {
-            if (!navigator.onLine || !music) {
+            if (!music) {
                 return;
             }
 
@@ -54,9 +41,11 @@ export const audio = (() => {
                 isPlay = true;
                 music.disabled = false;
                 music.innerHTML = statePlay;
-            } catch (err) {
+            } catch {
+                // blocked or unavailable, leave the button ready for another tap.
                 isPlay = false;
-                util.notify(err).error();
+                music.disabled = false;
+                music.innerHTML = statePause;
             }
         };
 
@@ -73,6 +62,20 @@ export const audio = (() => {
             music.classList.remove('d-none');
 
             if (playOnOpen) {
+                play();
+            }
+        });
+
+        // stay quiet while the guest is in another app or tab.
+        let resume = false;
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                resume = isPlay;
+                if (isPlay) {
+                    pause();
+                }
+            } else if (resume) {
+                resume = false;
                 play();
             }
         });

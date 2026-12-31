@@ -17,7 +17,8 @@ export const basicAnimation = () => {
     if (window.confetti) {
         window.confetti({
             origin: { y: 1 },
-            zIndex: zIndex
+            zIndex: zIndex,
+            colors: ['#FFC0CB', '#F3A0BA', '#E27A9F', '#FFE9C9'],
         });
     }
 };
